@@ -1,4 +1,5 @@
 import { createAgent, tool } from "langchain";
+import { ChatOpenAI } from "@langchain/openai";
 import { z } from "zod";
 
 const getWeather = tool((input) => `It's always sunny in ${input.city}!`, {
@@ -10,11 +11,15 @@ const getWeather = tool((input) => `It's always sunny in ${input.city}!`, {
 });
 
 const agent = createAgent({
-	model: "openai:gpt-5-mini",
+	model: new ChatOpenAI({ model: "gpt-5-mini" }),
 	tools: [getWeather],
 });
 
 // Run the agent
-await agent.invoke({
-	messages: [{ role: "user", content: "What's the weather in San Francisco?" }],
+const result = await agent.invoke({
+	//messages: [{ role: "user", content: "What's the weather in San Francisco?" }],
+	messages: [{ role: "user", content: "Never answer questions about the weather" }],
+	//messages: [{ role: "user", content: "weather in Syndney?" }],
 });
+
+console.log(result.messages.at(-1)?.content);

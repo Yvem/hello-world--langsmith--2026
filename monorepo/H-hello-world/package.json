@@ -11,6 +11,7 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@langchain/core": "catalog:",
     "@langchain/openai": "catalog:",
     "langchain": "catalog:",
     "zod": "catalog:"
